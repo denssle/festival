@@ -8,8 +8,8 @@
 	<section>
 		<h3>Verantwortlicher</h3>
 		<p>
-			Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Seite ist Dominik Hellweg. Anschrift und
-			Kontaktmöglichkeit stehen im <a href={resolve('/impressum')}>Impressum</a>.
+			Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Seite ist Dominik Hellweg, erreichbar per
+			E-Mail an die Adresse im <a href={resolve('/impressum')}>Impressum</a>.
 		</p>
 		<p>
 			Dies ist eine private, nicht kommerzielle Anwendung zur Planung von Festivals und Feiern im Bekanntenkreis. Es

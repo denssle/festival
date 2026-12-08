@@ -21,12 +21,14 @@
 <article>
 	<h2 data-testid="imprint-heading">Impressum</h2>
 
+	<!-- Bewusst ohne Postanschrift: Festival ist ein privates Testprojekt ohne
+	     Gewinnabsicht und ohne Kundschaft, also kein geschäftsmäßiger Dienst nach
+	     § 5 DDG. Bekommt es echte Nutzerinnen und Nutzer, gehört eine ladungsfähige
+	     Anschrift wieder hierher – dann über eine c/o-Adresse, nicht die Wohnung. -->
 	<section>
-		<h3>Angaben gemäß § 5 DDG</h3>
+		<h3>Wer dahintersteckt</h3>
 		<address>
 			Dominik Hellweg<br />
-			Preinstraße 116<br />
-			44265 Dortmund<br />
 			E-Mail:
 			{#if mailAddress}
 				<a href="mailto:{mailAddress}">{mailAddress}</a>
@@ -34,7 +36,19 @@
 				<span>{mailUser} (at) {mailHost}</span>
 			{/if}
 		</address>
-		<p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Dominik Hellweg (Anschrift wie oben).</p>
+	</section>
+
+	<section>
+		<h3>Was das hier ist</h3>
+		<p>
+			Festival ist ein privates Bastelprojekt: entstanden aus Spaß an der Sache, betrieben ohne Gewinnabsicht, ohne
+			Werbung und ohne Kundschaft. Im Moment ist es vor allem eine Testumgebung – es kann also hier und da knirschen,
+			und manches sieht morgen schon anders aus als heute.
+		</p>
+		<p>
+			Wer trotzdem neugierig geworden ist, mitplanen möchte, einen Fehler gefunden oder eine Idee hat: Schreib mir
+			einfach eine E-Mail an die Adresse oben. Ich freue mich über jede Nachricht.
+		</p>
 	</section>
 
 	<section>
