@@ -26,13 +26,17 @@ test.describe('Rechtliche Seiten', () => {
 		await page.waitForURL(`**${BASE_PATH}/impressum`);
 	});
 
-	test('Impressum nennt die Pflichtangaben als Text', async ({ page }) => {
+	test('Impressum nennt Namen und Kontakt, aber keine Postanschrift', async ({ page }) => {
 		await page.goto(`${BASE_PATH}/impressum`);
 
 		const address = page.locator('address');
 		await expect(address).toContainText('Dominik Hellweg');
-		await expect(address).toContainText('Preinstraße 116');
-		await expect(address).toContainText('44265 Dortmund');
+		await expect(address).toContainText('E-Mail');
+
+		// Die Wohnanschrift ist seit v0.7.81 bewusst draußen (privates Testprojekt).
+		// Geprüft wird auf eine Postleitzahl statt auf die alte Straße – so steht die
+		// Anschrift nicht wieder im Repository, nur um ihr Fehlen zu belegen.
+		await expect(page.locator('article')).not.toContainText(/\b\d{5}\b/);
 	});
 
 	test('E-Mail steht nicht im ausgelieferten HTML, wird aber im Browser zum mailto-Link', async ({ page }) => {
