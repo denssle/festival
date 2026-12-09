@@ -16,8 +16,7 @@ export const ALLOWED_IMAGE_MIME_TYPES = ['image/png', 'image/jpeg', 'image/jpg']
 export type ImageValidationError = 'malformed' | 'type' | 'size' | 'empty';
 
 export type ImageValidationResult =
-	| { valid: true; mime: string }
-	| { valid: false; error: ImageValidationError; reason: string; mime?: string };
+	{ valid: true; mime: string } | { valid: false; error: ImageValidationError; reason: string; mime?: string };
 
 /**
  * Ermittelt die dekodierte Byte-Länge eines Base64-Strings ohne ihn tatsächlich zu dekodieren.
