@@ -88,11 +88,23 @@
 
 	<section>
 		<h3>Cookies</h3>
+		<p>Es werden höchstens zwei Cookies gesetzt, beide technisch notwendig oder ausdrücklich gewünscht:</p>
+		<ul>
+			<li>
+				<strong><code>session</code></strong> – nach der Anmeldung. Es enthält keinen Namen und keine Profildaten, sondern
+				nur einen zufälligen Token, über den die Sitzung serverseitig zugeordnet wird. Es läuft spätestens nach 30 Tagen ab
+				und wird beim Logout gelöscht.
+			</li>
+			<li>
+				<strong><code>lang</code></strong> – nur, wenn jemand über den Umschalter die Sprache wechselt. Es enthält
+				allein die gewählte Sprache (<code>de</code> oder <code>en</code>), damit sie beim nächsten Besuch erhalten
+				bleibt, und läuft nach einem Jahr ab.
+			</li>
+		</ul>
 		<p>
-			Es wird ein einziges technisch notwendiges Cookie gesetzt (<code>session</code>). Es enthält keinen Namen und
-			keine Profildaten, sondern nur einen zufälligen Token, über den die Sitzung serverseitig zugeordnet wird. Das
-			Cookie läuft spätestens nach 30 Tagen ab und wird beim Logout gelöscht. Es gibt keine Analyse-, Werbe- oder
-			Drittanbieter-Cookies; eine Einwilligung ist dafür nach § 25 Abs. 2 TDDDG nicht erforderlich.
+			Es gibt keine Analyse-, Werbe- oder Drittanbieter-Cookies. Eine Einwilligung ist für beide nach § 25 Abs. 2 TDDDG
+			nicht erforderlich: Das eine braucht die Anmeldung, das andere speichert eine Einstellung, die die Person selbst
+			vorgenommen hat.
 		</p>
 	</section>
 
