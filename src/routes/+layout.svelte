@@ -46,6 +46,7 @@
 		{#if data?.currentUser?.isAuthenticated}
 			<a data-testid="nav-festivals" href={resolve('/')}>{tr('nav.festivals')}</a>
 			<a data-testid="nav-groups" href={resolve('/group')}>{tr('nav.groups')}</a>
+			<a data-testid="nav-polls" href={resolve('/poll')}>{tr('nav.polls')}</a>
 			<a data-testid="nav-profile" href={resolve('/user/[user_id]', { user_id: data.currentUser.id })}
 				>{data.currentUser.nickname}</a
 			>

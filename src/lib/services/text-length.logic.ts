@@ -29,6 +29,11 @@ export const GROUP_TEXT_LIMITS = {
 	description: MAX_LONG_TEXT_LENGTH
 } as const;
 
+export const POLL_TEXT_LIMITS = {
+	title: MAX_SHORT_TEXT_LENGTH,
+	description: MAX_LONG_TEXT_LENGTH
+} as const;
+
 export const COMMENT_TEXT_LIMITS = {
 	comment: MAX_LONG_TEXT_LENGTH
 } as const;

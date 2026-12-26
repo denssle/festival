@@ -11,6 +11,9 @@ import { GroupMember } from '$lib/db/model/groupMember';
 import { Friendship } from '$lib/db/model/friendship';
 import { Comment } from '$lib/db/model/comment';
 import { MailToken } from '$lib/db/model/mailToken';
+import { Poll } from '$lib/db/model/poll';
+import { PollOption } from '$lib/db/model/pollOption';
+import { PollVote } from '$lib/db/model/pollVote';
 
 FestivalEvent.hasMany(GuestInformation, { as: 'EventGuests', foreignKey: 'FestivalEventId', onDelete: 'CASCADE' });
 GuestInformation.belongsTo(FestivalEvent, { foreignKey: 'FestivalEventId', as: 'FestivalEvent' });
@@ -105,6 +108,21 @@ User.hasMany(Comment, {
 	as: 'ProfileComments'
 });
 Comment.belongsTo(User, { foreignKey: 'ProfileUserId', as: 'ProfileUser' });
+
+// Terminabstimmung (Migration 0006): Abstimmung → Tage → Antworten, durchgehend per Kaskade.
+// Die Kontolöschung nimmt damit die eigenen Abstimmungen samt aller Antworten mit und die
+// eigenen Antworten in fremden Abstimmungen.
+User.hasMany(Poll, { foreignKey: 'ownerId', onDelete: 'CASCADE', as: 'Polls' });
+Poll.belongsTo(User, { foreignKey: 'ownerId', as: 'owner' });
+
+Poll.hasMany(PollOption, { foreignKey: 'PollId', onDelete: 'CASCADE', as: 'Options' });
+PollOption.belongsTo(Poll, { foreignKey: 'PollId', as: 'Poll' });
+
+PollOption.hasMany(PollVote, { foreignKey: 'PollOptionId', onDelete: 'CASCADE', as: 'Votes' });
+PollVote.belongsTo(PollOption, { foreignKey: 'PollOptionId', as: 'Option' });
+
+User.hasMany(PollVote, { foreignKey: 'UserId', onDelete: 'CASCADE', as: 'PollVotes' });
+PollVote.belongsTo(User, { foreignKey: 'UserId', as: 'User' });
 
 let dbStarted = false;
 

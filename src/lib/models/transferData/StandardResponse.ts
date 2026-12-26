@@ -16,6 +16,10 @@ export interface StandardResponse {
 export const PASSWORD_SCOPE = 'password';
 export const ACCOUNT_SCOPE = 'account';
 
+/** Scopes auf der Seite einer Terminabstimmung: Abstimmen und Verwalten (schließen, löschen). */
+export const POLL_VOTE_SCOPE = 'vote';
+export const POLL_MANAGE_SCOPE = 'manage';
+
 /**
  * Rückgabe einer Form-Action: Erfolg als `StandardResponse`, Fehler über
  * `fail(status, { success: false, message })` – mit echtem HTTP-Status statt 200

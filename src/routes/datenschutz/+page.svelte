@@ -38,6 +38,10 @@
 				ein freier Kommentar.
 			</li>
 			<li>
+				<strong>Terminabstimmungen:</strong> Titel, Beschreibung, die zur Wahl gestellten Tage und eine optionale Frist sowie
+				je Teilnehmendem die Antwort (Ja, Vielleicht, Nein) zu jedem Tag.
+			</li>
+			<li>
 				<strong>Kommentare:</strong> Text, Verfasser und Bezug (Festival oder Profil) samt Zeitpunkt.
 			</li>
 			<li>
@@ -80,9 +84,10 @@
 		<p>
 			Diese Anwendung ist ein geschlossener Bereich: Ohne Anmeldung sind keine Inhalte zugänglich. Angemeldete Nutzende
 			können die Profile anderer samt der Kommentare darauf sehen. Ein Festival mit seinen Zu- und Absagen und
-			Kommentaren sehen nur, wer es angelegt hat, dessen Freunde und alle, die darauf schon geantwortet haben. Angaben,
-			die nicht geteilt werden sollen, sollten deshalb nicht hinterlegt werden – insbesondere die freiwilligen
-			Profilfelder. Die E-Mail-Adresse ist für andere nicht sichtbar.
+			Kommentaren sehen nur, wer es angelegt hat, dessen Freunde und alle, die darauf schon geantwortet haben. Eine
+			Terminabstimmung samt aller Antworten und der Nicknames der Antwortenden sieht jede angemeldete Person, der der
+			Link dazu vorliegt. Angaben, die nicht geteilt werden sollen, sollten deshalb nicht hinterlegt werden –
+			insbesondere die freiwilligen Profilfelder. Die E-Mail-Adresse ist für andere nicht sichtbar.
 		</p>
 	</section>
 
@@ -140,10 +145,12 @@
 			selbst in den <a href={resolve('/settings')}>Einstellungen</a> löschen; dabei werden alle verknüpften Daten unwiderruflich
 			mitgelöscht: Profil und Profilbild, die eigenen Festivals samt der Zu- und Absagen aller Gäste, die eigenen Gruppen,
 			sämtliche Kommentare – die selbst geschriebenen ebenso wie die, die andere auf dem eigenen Profil und an den eigenen
-			Festivals hinterlassen haben –, Freundschaften, offene Freundschaftsanfragen sowie die Zusagen zu fremden Festivals.
-			Sitzungstoken verfallen spätestens nach 30 Tagen. Einmal-Links werden mit dem Einlösen gelöscht und gelten höchstens
-			24 Stunden (Bestätigung) bzw. eine Stunde (Passwort); abgelaufene Einträge werden bei der nächsten Ausgabe eines Links
-			entfernt. Zur Löschdauer der Server-Protokolle gelten die Fristen des Hosters.
+			Festivals hinterlassen haben –, Freundschaften, offene Freundschaftsanfragen, die Zusagen zu fremden Festivals sowie
+			die eigenen Terminabstimmungen samt aller Antworten darauf und die eigenen Antworten in fremden Abstimmungen. Wer eine
+			Abstimmung angelegt hat, kann sie auch einzeln löschen. Sitzungstoken verfallen spätestens nach 30 Tagen. Einmal-Links
+			werden mit dem Einlösen gelöscht und gelten höchstens 24 Stunden (Bestätigung) bzw. eine Stunde (Passwort); abgelaufene
+			Einträge werden bei der nächsten Ausgabe eines Links entfernt. Zur Löschdauer der Server-Protokolle gelten die Fristen
+			des Hosters.
 		</p>
 	</section>
 

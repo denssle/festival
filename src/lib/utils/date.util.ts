@@ -184,3 +184,23 @@ export function formatDateTime(
 	}
 	return new Intl.DateTimeFormat(INTL_LOCALES[locale], { ...STYLES[style], timeZone }).format(date);
 }
+
+/**
+ * Ein Kalendertag ohne Uhrzeit (`yyyy-mm-dd`, etwa ein Tag der Terminabstimmung) für die
+ * Anzeige, mit Wochentag. Gerechnet in UTC: Der Tag ist kein Zeitpunkt, und in UTC kann er
+ * um keine Stunde in den Vor- oder Folgetag rutschen. Ungültiges kommt unverändert zurück.
+ */
+export function formatDay(day: string, locale: Locale): string {
+	const match: RegExpExecArray | null = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
+	if (!match) {
+		return day;
+	}
+	const [year, month, date] = match.slice(1).map(Number);
+	return new Intl.DateTimeFormat(INTL_LOCALES[locale], {
+		weekday: 'short',
+		day: 'numeric',
+		month: 'short',
+		year: 'numeric',
+		timeZone: 'UTC'
+	}).format(new Date(Date.UTC(year, month - 1, date)));
+}

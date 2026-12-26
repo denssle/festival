@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	APP_TIME_ZONE,
 	formatDateTime,
+	formatDay,
 	getDateFromString,
 	toDateInputValue,
 	toTimeInputValue,
@@ -167,5 +168,16 @@ describe('formatDateTime', () => {
 		expect(formatDateTime('2026-09-20T18:00:00.000Z', 'de')).toBe('20.09.2026, 20:00');
 		expect(formatDateTime(null, 'de')).toBe('');
 		expect(formatDateTime('kaputt', 'de')).toBe('');
+	});
+});
+
+describe('formatDay', () => {
+	it('zeigt den Kalendertag mit Wochentag, unabhängig von jeder Zeitzone', () => {
+		expect(formatDay('2027-01-02', 'de')).toBe('Sa., 2. Jan. 2027');
+		expect(formatDay('2027-01-02', 'en')).toBe('Sat, 2 Jan 2027');
+	});
+
+	it('gibt Ungültiges unverändert zurück', () => {
+		expect(formatDay('morgen', 'de')).toBe('morgen');
 	});
 });

@@ -38,6 +38,8 @@ HEALTH_URL="http://localhost:5173/festival/api/health"
 
 server_pid=""
 env_backup=""
+# Erst wahr, wenn der Test eine eigene .env geschrieben hat (siehe cleanup).
+env_written=false
 cookie_jar=""
 avatar_file=""
 
@@ -51,6 +53,10 @@ cleanup() {
 	if [[ -n "$env_backup" && -f "$env_backup" ]]; then
 		mv -f "$env_backup" .env
 		echo "==> Vorhandene .env wiederhergestellt."
+	elif [[ "$env_written" == true ]]; then
+		# Vorher gab es keine: Die geschriebene wieder entfernen. Mit MARIA_DB_NAME="prod"
+		# liefe ein spaeteres `vite dev` sonst gegen MariaDB statt gegen SQLite.
+		rm -f .env
 	fi
 }
 trap cleanup EXIT
@@ -97,6 +103,17 @@ assert_schema_constraints() {
 	check=$(mysql_value "SELECT COUNT(*) FROM information_schema.CHECK_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() AND CONSTRAINT_NAME = 'guest_informations_answer_gueltig'")
 	if [[ "$check" != "1" ]]; then
 		fail "guestInformations: CHECK-Constraint guest_informations_answer_gueltig fehlt"
+	fi
+	# Migration 0006 (Terminabstimmung): CHECKs und die Kaskade ueber alle vier FKs.
+	for check_name in polls_audience_gueltig poll_votes_answer_gueltig; do
+		check=$(mysql_value "SELECT COUNT(*) FROM information_schema.CHECK_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() AND CONSTRAINT_NAME = '${check_name}'")
+		if [[ "$check" != "1" ]]; then
+			fail "Terminabstimmung: CHECK-Constraint ${check_name} fehlt"
+		fi
+	done
+	cascades=$(mysql_value "SELECT COUNT(*) FROM information_schema.REFERENTIAL_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() AND TABLE_NAME IN ('polls', 'pollOptions', 'pollVotes') AND DELETE_RULE = 'CASCADE'")
+	if [[ "$cascades" != "4" ]]; then
+		fail "Terminabstimmung: erwartet 4 FKs mit ON DELETE CASCADE (ownerId, PollId, PollOptionId, UserId), gefunden: ${cascades}"
 	fi
 }
 
@@ -212,6 +229,7 @@ if [[ -f .env ]]; then
 fi
 
 echo "==> .env schreiben (wird von 'node --env-file=.env build' gelesen)"
+env_written=true
 cat > .env <<EOF
 MARIA_DB_USER="${DB_USER}"
 MARIA_DB_PASSWORD="${DB_PASSWORD}"
@@ -326,6 +344,30 @@ expect_status 404 "$status" "Kommentar an nicht existierendes Festival"
 echo "  Kommentar an ein nicht existierendes Profil"
 status=$(http -F "comment=Hallo" "${APP_URL}/user/00000000-0000-0000-0000-000000000000/comments")
 expect_status 422 "$status" "Kommentar an nicht existierendes Profil"
+
+# Migration 0006: Terminabstimmung anlegen und abstimmen. DATEONLY muss als derselbe
+# Kalendertag ankommen, der CHECK auf answer 'maybe' durchlassen.
+echo "  Terminabstimmung anlegen und abstimmen"
+poll_day=$(node -e 'console.log(new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10))')
+status=$(http -D smoke-headers.txt -d "title=Smoke-Abstimmung" -d "day=${poll_day}" -d "day=" "${APP_URL}/poll/new")
+expect_status 302 "$status" "Terminabstimmung anlegen"
+poll_id=$(grep -i '^location:' smoke-headers.txt | grep -oE '[0-9a-f]{8}-[0-9a-f-]{27}' || true)
+if [[ -z "$poll_id" ]]; then
+	fail "Keine Abstimmungs-ID im Redirect: $(grep -i '^location:' smoke-headers.txt)"
+fi
+stored_day=$(mysql_value "SELECT day FROM pollOptions WHERE PollId = '${poll_id}'")
+if [[ "$stored_day" != "$poll_day" ]]; then
+	fail "Terminabstimmung: Tag ${poll_day} als '${stored_day}' gespeichert"
+fi
+option_id=$(mysql_value "SELECT id FROM pollOptions WHERE PollId = '${poll_id}'")
+status=$(http -d "answer-${option_id}=maybe" "${APP_URL}/poll/${poll_id}?/vote")
+expect_status 200 "$status" "Abstimmen"
+answer=$(mysql_value "SELECT answer FROM pollVotes WHERE PollOptionId = '${option_id}'")
+if [[ "$answer" != "maybe" ]]; then
+	fail "Abstimmung: Antwort vielleicht nicht gespeichert (war: ${answer})"
+fi
+status=$(http "${APP_URL}/poll/${poll_id}")
+expect_status 200 "$status" "Abstimmung anzeigen"
 
 # Migration 0004: Der CHECK auf answer muss 'maybe' durchlassen.
 echo "  Antwort \"vielleicht\""
